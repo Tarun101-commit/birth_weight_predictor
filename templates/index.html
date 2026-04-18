@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birth Weight Predictor</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            /* Background Image */
+            background: url('https://images.unsplash.com/photo-1609220136736-443140cffec6?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Overlay for better readability */
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 15px;
+            color: white;
+            width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            text-align: left;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        input {
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: #00c6ff;
+            background: linear-gradient(to right, #0072ff, #00c6ff);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        h3 {
+            margin-top: 20px;
+            color: #ffd700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="overlay">
+        <h1>Predict Birth Weight</h1>
+
+        <form action="/predict" method="POST">
+
+            <label>Gestation</label>
+            <input type="number" name="gestation" required>
+
+            <label>Parity</label>
+            <input type="number" name="parity" required>
+
+            <label>Age</label>
+            <input type="number" name="age" required>
+
+            <label>Height</label>
+            <input type="number" name="height" required>
+
+            <label>Smoke</label>
+            <input type="number" name="smoke" required>
+
+            <label>Weight</label>
+            <input type="number" name="weight" required>
+
+            <button type="submit">Predict</button>
+
+        </form>
+
+        <h3>Predicted Birth Weight: {{ prediction }}</h3>
+    </div>
+
+</body>
+</html>
